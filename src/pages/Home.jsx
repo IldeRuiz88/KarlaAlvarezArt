@@ -38,7 +38,7 @@ export default function Home() {
           <h1 className="title-display fade-in mt-6 text-4xl leading-tight md:text-6xl">
             Karla
             <br />
-            Álvarez
+            Alvarez
           </h1>
           <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted">
             Paisajes y atmósferas que nacen de la contemplación, donde la pintura se convierte en un lenguaje del sentir. 
