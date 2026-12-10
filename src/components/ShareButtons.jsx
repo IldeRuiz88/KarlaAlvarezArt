@@ -6,7 +6,7 @@ export default function ShareButtons({ title, image, text }) {
   const [copied, setCopied] = useState(false)
 
   const url = typeof window !== 'undefined' ? window.location.href : ''
-  const message = text || `${title} — Karla Álvarez`
+  const message = text || `${title} — Karla Alvarez`
   const u = encodeURIComponent(url)
   const m = encodeURIComponent(message)
 

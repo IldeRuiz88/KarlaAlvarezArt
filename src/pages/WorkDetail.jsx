@@ -150,7 +150,7 @@ export default function WorkDetail() {
       <ShareButtons
         title={work.title}
         image={work.image_url}
-        text={`${work.title}${work.year ? ` (${work.year})` : ''} — Karla Álvarez`}
+        text={`${work.title}${work.year ? ` (${work.year})` : ''} — Karla Alvarez`}
       />
 
       {open && <Viewer src={work.image_url} alt={work.title} onClose={() => setOpen(false)} />}
