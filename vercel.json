@@ -1,17 +1,3 @@
 {
-  "rewrites": [
-    {
-      "source": "/obra/:id",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(facebookexternalhit|Facebot|Twitterbot|WhatsApp|TelegramBot|Pinterest|LinkedInBot|Slackbot|Discordbot|Googlebot|bingbot|Applebot|SkypeUriPreview).*"
-        }
-      ],
-      "destination": "/api/obra?id=:id"
-    },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
-
