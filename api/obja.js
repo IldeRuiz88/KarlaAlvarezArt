@@ -36,9 +36,9 @@ export default async function handler(req, res) {
     }
   }
 
-  const title = work ? `${work.title} — Karla Álvarez` : 'Karla Álvarez — Artista plástica'
+  const title = work ? `${work.title} — Karla Alvarez` : 'Karla Alvarez — Artista plástica'
   const details = work ? [work.technique, work.dimensions, work.year].filter(Boolean).join(' · ') : ''
-  const description = work?.description?.trim() || details || 'Portafolio de Karla Álvarez, artista plástica.'
+  const description = work?.description?.trim() || details || 'Portafolio de Karla Alvarez, artista plástica.'
   const image = work?.image_url || ''
 
   const html = `<!doctype html>
@@ -48,7 +48,7 @@ export default async function handler(req, res) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Karla Álvarez">
+<meta property="og:site_name" content="Karla Alvarez">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(pageUrl)}">
