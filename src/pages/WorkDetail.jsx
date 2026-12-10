@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { fetchSeries, fetchWork } from '../lib/api'
 import { useAsync } from '../lib/useAsync'
 import { Loading, ErrorMsg, ColorDots } from '../components/ui'
+import ShareButtons from '../components/ShareButtons'
 
 // Visor con zoom: clic para ampliar a pantalla completa; en ampliado, mover el cursor desplaza la imagen.
 function Viewer({ src, alt, onClose }) {
@@ -145,6 +146,12 @@ export default function WorkDetail() {
         </Link>
         <Link to="/catalogo" className="link-line self-center">← Volver al catálogo</Link>
       </div>
+
+      <ShareButtons
+        title={work.title}
+        image={work.image_url}
+        text={`${work.title}${work.year ? ` (${work.year})` : ''} — Karla Álvarez`}
+      />
 
       {open && <Viewer src={work.image_url} alt={work.title} onClose={() => setOpen(false)} />}
     </article>
