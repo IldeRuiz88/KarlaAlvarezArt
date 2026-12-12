@@ -13,7 +13,7 @@ export default function Collections() {
   return (
     <>
       <PageTitle eyebrow="Series pictóricas" title="Colecciones">
-        Cada serie es una investigación: un conjunto de obras unidas por una misma pregunta plástica.
+        Cada serie es un diálogo entre la materia, el color y la emoción.
       </PageTitle>
 
       <div className="mx-auto grid max-w-7xl items-start gap-x-10 gap-y-20 px-6 md:grid-cols-2 md:px-10">
