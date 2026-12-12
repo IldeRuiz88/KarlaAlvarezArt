@@ -13,21 +13,20 @@ export default function Collections() {
   return (
     <>
       <PageTitle eyebrow="Series pictóricas" title="Colecciones">
-        Cada serie es un diálogo entre la materia, el color y la emoción.
+        Cada serie es una investigación: un conjunto de obras unidas por una misma pregunta plástica.
       </PageTitle>
 
-      <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-20 px-6 md:grid-cols-2 md:px-10">
+      <div className="mx-auto grid max-w-7xl items-start gap-x-10 gap-y-20 px-6 md:grid-cols-2 md:px-10">
         {series.map((s) => {
           const count = works?.filter((w) => w.series_id === s.id).length
           return (
             <Link key={s.id} to={`/colecciones/${s.slug}`} className="group block">
-              <div className="aspect-[4/3] overflow-hidden bg-hueso">
+              <div className="overflow-hidden bg-hueso">
                 <img
                   src={s.cover_url}
                   alt={s.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  style={{ objectPosition: s.cover_position || '50% 50%' }}
+                  className="block h-auto w-full transition duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="mt-6">

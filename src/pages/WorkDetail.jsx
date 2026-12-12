@@ -1,81 +1,9 @@
-import { useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { Link, useParams } from 'react-router-dom'
 import { fetchSeries, fetchWork } from '../lib/api'
 import { useAsync } from '../lib/useAsync'
 import { Loading, ErrorMsg, ColorDots } from '../components/ui'
 import ShareButtons from '../components/ShareButtons'
-
-// Visor con zoom: clic para ampliar a pantalla completa; en ampliado, mover el cursor desplaza la imagen.
-function Viewer({ src, alt, onClose }) {
-  const [pos, setPos] = useState({ x: 50, y: 50 })
-  const [zoom, setZoom] = useState(false)
-
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [onClose])
-
-  const onMove = (e) => {
-    if (!zoom) return
-    const r = e.currentTarget.getBoundingClientRect()
-    setPos({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 })
-  }
-
-  // Se renderiza en <body> (portal) para que cubra TODA la pantalla,
-  // sin quedar atrapado dentro del contenedor animado de la página.
-  return createPortal(
-    // Clic en el fondo oscuro (fuera de la pintura) = cerrar.
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/95"
-      role="dialog"
-      aria-modal="true"
-      onClick={onClose}
-    >
-      <button
-        onClick={onClose}
-        className="absolute right-6 top-6 z-10 p-2 label !text-hueso"
-        aria-label="Cerrar"
-      >
-        Cerrar ✕
-      </button>
-
-      {/* El recuadro se ajusta exactamente a la pintura. Clic dentro = zoom; salir con el cursor estando ampliada = cerrar. */}
-      <div
-        className={`overflow-hidden ${zoom ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
-        onClick={(e) => {
-          e.stopPropagation()
-          setZoom((z) => !z)
-        }}
-        onMouseMove={onMove}
-        onMouseLeave={() => zoom && onClose()}
-      >
-        <img
-          src={src}
-          alt={alt}
-          draggable={false}
-          className="block max-h-[88vh] max-w-[92vw] transition-transform duration-300"
-          style={{
-            transform: zoom ? 'scale(2.4)' : 'scale(1)',
-            transformOrigin: `${pos.x}% ${pos.y}%`,
-          }}
-        />
-      </div>
-
-      <p className="label pointer-events-none absolute bottom-5 !text-hueso/60">
-        {zoom
-          ? 'Mueve el cursor para inspeccionar · clic para reducir · sal de la pintura para cerrar'
-          : 'Clic en la pintura para inspeccionar · clic fuera para cerrar'}
-      </p>
-    </div>,
-    document.body
-  )
-}
+import Magnifier from '../components/Magnifier'
 
 function Row({ label, children }) {
   if (!children) return null
@@ -91,7 +19,6 @@ export default function WorkDetail() {
   const { id } = useParams()
   const { data: work, loading, error } = useAsync(() => fetchWork(id), [id])
   const { data: series } = useAsync(fetchSeries)
-  const [open, setOpen] = useState(false)
 
   if (loading) return <Loading />
   if (error) return <ErrorMsg error={error} />
@@ -114,14 +41,7 @@ export default function WorkDetail() {
       )}
       <h1 className="title-display mx-auto mt-6 max-w-2xl text-3xl leading-snug md:text-5xl">{work.title}</h1>
 
-      <button
-        onClick={() => setOpen(true)}
-        className="group mx-auto mt-14 block cursor-zoom-in bg-white p-3 shadow-[0_10px_40px_-15px_rgba(18,18,18,0.25)] md:p-4"
-        aria-label="Ampliar imagen"
-      >
-        <img src={work.image_url} alt={work.title} className="max-h-[75vh] w-auto" />
-      </button>
-      <p className="label mt-4">Clic en la imagen para inspeccionar</p>
+      <Magnifier src={work.image_url} alt={work.title} />
 
       {work.description && (
         <blockquote className="mx-auto mt-16 max-w-md whitespace-pre-line font-display text-lg italic leading-relaxed">
@@ -153,7 +73,6 @@ export default function WorkDetail() {
         text={`${work.title}${work.year ? ` (${work.year})` : ''} — Karla Alvarez`}
       />
 
-      {open && <Viewer src={work.image_url} alt={work.title} onClose={() => setOpen(false)} />}
     </article>
   )
 }
