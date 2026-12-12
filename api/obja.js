@@ -39,7 +39,9 @@ export default async function handler(req, res) {
   const title = work ? `${work.title} — Karla Alvarez` : 'Karla Alvarez — Artista plástica'
   const details = work ? [work.technique, work.dimensions, work.year].filter(Boolean).join(' · ') : ''
   const description = work?.description?.trim() || details || 'Portafolio de Karla Alvarez, artista plástica.'
-  const image = work?.image_url || ''
+  // Miniatura ligera (api/og.js). El parámetro v cambia si se sustituye la foto, para refrescar cachés.
+  const hash = (str) => { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h).toString(36) }
+  const image = work?.image_url ? `${origin}/api/og?id=${id}&v=${hash(work.image_url)}` : ''
 
   const html = `<!doctype html>
 <html lang="es">
@@ -52,7 +54,8 @@ export default async function handler(req, res) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(pageUrl)}">
-${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+${image ? `<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:type" content="image/jpeg">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
