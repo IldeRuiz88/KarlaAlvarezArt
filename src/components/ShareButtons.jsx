@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import StoryShare from './StoryShare'
 
 // Botones para compartir una obra. En móvil, "Compartir" abre el menú nativo del teléfono
 // (desde ahí se puede enviar a Instagram, WhatsApp, Mensajes, etc.).
-export default function ShareButtons({ title, image, text }) {
+export default function ShareButtons({ title, image, text, story }) {
   const [copied, setCopied] = useState(false)
+  const [storyOpen, setStoryOpen] = useState(false)
 
   const url = typeof window !== 'undefined' ? window.location.href : ''
   const message = text || `${title} — Karla Alvarez`
@@ -77,6 +79,11 @@ export default function ShareButtons({ title, image, text }) {
             Compartir…
           </button>
         )}
+        {story && (
+          <button onClick={() => setStoryOpen(true)} className="link-line">
+            Crear Story
+          </button>
+        )}
         {links.map((l) => (
           <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={item}>
             {l.label}
@@ -86,6 +93,7 @@ export default function ShareButtons({ title, image, text }) {
           {copied ? '¡Enlace copiado!' : 'Copiar enlace'}
         </button>
       </div>
+      {storyOpen && story && <StoryShare work={story} onClose={() => setStoryOpen(false)} />}
     </div>
   )
 }

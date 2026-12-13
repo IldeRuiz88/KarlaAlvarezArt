@@ -70,6 +70,13 @@ export default function WorkDetail() {
       <ShareButtons
         title={work.title}
         image={work.image_url}
+        story={{
+          src: work.image_url,
+          title: work.title,
+          year: work.year,
+          technique: work.technique,
+          dimensions: work.dimensions,
+        }}
         text={`${work.title}${work.year ? ` (${work.year})` : ''} — Karla Alvarez`}
       />
 
