@@ -74,9 +74,7 @@ function Footer() {
           <Link to="/contacto" className="hover:text-terracota">
             Contacto
           </Link>
-          <Link to="/admin" className="opacity-40 hover:opacity-100 hover:text-terracota">
-            Acceso
-          </Link>
+          <p className="pb-6 text-center text-[10px] tracking-[0.15em] text-muted/70">Made by: IldeRuiz</p>
         </div>
       </div>
     </footer>
